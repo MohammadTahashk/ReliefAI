@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>ReliefAI</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: #2a2a2a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* ── Outer phone body (thick dark bezel) ── */
+      .phone-body {
+        position: relative;
+        width: 375px;
+        height: 812px;
+        background: #111111;
+        border-radius: 52px;
+        padding: 12px;
+        box-shadow:
+          0 0 0 2px #3a3a3a,
+          0 0 0 4px #1a1a1a,
+          0 30px 80px rgba(0,0,0,0.9),
+          inset 0 0 0 1px rgba(255,255,255,0.05);
+      }
+
+      /* Left side buttons */
+      .phone-body::before {
+        content: '';
+        position: absolute;
+        left: -4px;
+        top: 130px;
+        width: 4px;
+        height: 32px;
+        background: #222;
+        border-radius: 3px 0 0 3px;
+        box-shadow: 0 46px 0 #222, 0 92px 0 #222;
+      }
+
+      /* Right power button */
+      .phone-body::after {
+        content: '';
+        position: absolute;
+        right: -4px;
+        top: 170px;
+        width: 4px;
+        height: 60px;
+        background: #222;
+        border-radius: 0 3px 3px 0;
+      }
+
+      /* ── Inner screen glass ── */
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        background: #000;
+        border-radius: 42px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* ── Notch ── */
+      .notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px;
+        height: 30px;
+        background: #111111;
+        border-radius: 0 0 20px 20px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* Camera dot */
+      .notch-camera {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        box-shadow: inset 0 0 3px rgba(255,255,255,0.1);
+      }
+
+      /* Speaker pill */
+      .notch-speaker {
+        width: 52px;
+        height: 6px;
+        background: #1a1a1a;
+        border-radius: 3px;
+        border: 1px solid #2a2a2a;
+      }
+
+      /* ── App root ── */
+      #root {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 42px;
+        overflow: hidden;
+      }
+
+      /* ── Home indicator ── */
+      .home-bar {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 4px;
+        background: rgba(255,255,255,0.25);
+        border-radius: 2px;
+        z-index: 200;
+        pointer-events: none;
+      }
+
+      /* ── Responsive: fill screen on small displays ── */
+      @media (max-height: 860px) {
+        .phone-body {
+          width: 320px;
+          height: 693px;
+          border-radius: 44px;
+          padding: 10px;
+        }
+        .phone-screen { border-radius: 36px; }
+        #root { border-radius: 36px; }
+        .notch { width: 130px; height: 26px; }
+      }
+
+      @media (max-width: 420px) {
+        html, body { background: #000; }
+        .phone-body {
+          width: 100vw;
+          height: 100vh;
+          border-radius: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+        .phone-body::before, .phone-body::after { display: none; }
+        .phone-screen { border-radius: 0; }
+        #root { border-radius: 0; }
+        .notch, .home-bar { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-body">
+      <div class="phone-screen">
+
+        <!-- Notch with camera + speaker -->
+        <div class="notch">
+          <div class="notch-camera"></div>
+          <div class="notch-speaker"></div>
+        </div>
+
+        <!-- React Native Web app mounts here -->
+        <div id="root"></div>
+
+        <!-- Home indicator bar -->
+        <div class="home-bar"></div>
+
+      </div>
+    </div>
+  </body>
+</html>
